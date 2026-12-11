@@ -258,6 +258,7 @@ IP-CIDR,108.63.22.0/23,no-resolve
 IP-CIDR,108.160.240.0/20,no-resolve
 IP-CIDR,108.171.60.0/24,no-resolve
 IP-CIDR,108.174.16.0/20,no-resolve
+IP-CIDR,109.111.54.0/23,no-resolve
 IP-CIDR,129.33.185.0/24,no-resolve
 IP-CIDR,129.33.186.0/24,no-resolve
 IP-CIDR,129.33.187.0/24,no-resolve

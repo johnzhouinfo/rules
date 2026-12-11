@@ -2,11 +2,15 @@
 import json
 import ipaddress
 import sys
+import time
 import urllib.request
 from pathlib import Path
 from typing import Iterable, List
+from urllib.error import HTTPError, URLError
 
 RIPESTAT = "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS{}"
+MAX_ATTEMPTS = 3
+RETRYABLE_HTTP_STATUS = {408, 429, 500, 502, 503, 504}
 
 SECTION_ASNS = {
     "Freedom Mobile": [20365, 36273],
@@ -20,10 +24,24 @@ FILE_PATH = Path("surge/CAN-wifi-calling.list")
 
 def fetch_prefixes(asn: int) -> List[str]:
     url = RIPESTAT.format(asn)
-    with urllib.request.urlopen(url, timeout=30) as resp:
-        data = json.load(resp)
-    prefixes = [p.get("prefix") for p in data.get("data", {}).get("prefixes", [])]
-    return [p for p in prefixes if p]
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        print(f"Fetching AS{asn} ({attempt}/{MAX_ATTEMPTS})", flush=True)
+        try:
+            with urllib.request.urlopen(url, timeout=30) as resp:
+                data = json.load(resp)
+        except (URLError, TimeoutError) as exc:
+            retryable = not isinstance(exc, HTTPError) or exc.code in RETRYABLE_HTTP_STATUS
+            if not retryable or attempt == MAX_ATTEMPTS:
+                raise RuntimeError(f"RIPEstat request for AS{asn} failed: {exc}") from exc
+            delay = 2 ** attempt
+            print(f"AS{asn}: {exc}; retrying in {delay}s", file=sys.stderr, flush=True)
+            time.sleep(delay)
+            continue
+
+        prefixes = data.get("data", {}).get("prefixes", [])
+        if data.get("status") != "ok" or not prefixes:
+            raise ValueError(f"RIPEstat returned no usable prefixes for AS{asn}")
+        return [entry["prefix"] for entry in prefixes]
 
 
 def dedupe_subnets(nets: Iterable[ipaddress._BaseNetwork]) -> List[ipaddress._BaseNetwork]:

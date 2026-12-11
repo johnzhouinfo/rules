@@ -38,9 +38,9 @@ def fetch_prefixes(asn: int) -> List[str]:
             time.sleep(delay)
             continue
 
-        prefixes = data.get("data", {}).get("prefixes", [])
-        if data.get("status") != "ok" or not prefixes:
-            raise ValueError(f"RIPEstat returned no usable prefixes for AS{asn}")
+        prefixes = data.get("data", {}).get("prefixes")
+        if data.get("status") != "ok" or not isinstance(prefixes, list):
+            raise ValueError(f"Invalid RIPEstat response for AS{asn}")
         return [entry["prefix"] for entry in prefixes]
 
 
@@ -95,10 +95,12 @@ def main() -> None:
     lines = FILE_PATH.read_text(encoding="utf-8").splitlines()
 
     for header, asns in SECTION_ASNS.items():
-        prefixes: List[str] = []
-        for asn in asns:
-            prefixes.extend(fetch_prefixes(asn))
-        new_block = build_lines(prefixes)
+        results = {asn: fetch_prefixes(asn) for asn in asns}
+        empty_asns = [f"AS{asn}" for asn, prefixes in results.items() if not prefixes]
+        if empty_asns:
+            print(f"No prefixes for {', '.join(empty_asns)}; keeping {header} rules", file=sys.stderr)
+            continue
+        new_block = build_lines(prefix for prefixes in results.values() for prefix in prefixes)
         lines = replace_section(lines, header, new_block)
 
     FILE_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")

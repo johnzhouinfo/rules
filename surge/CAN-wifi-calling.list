@@ -22,9 +22,6 @@ IP-CIDR,67.69.78.0/24,no-resolve
 IP-CIDR,67.69.79.0/24,no-resolve
 IP-CIDR,67.69.80.0/24,no-resolve
 IP-CIDR,67.69.81.0/24,no-resolve
-IP-CIDR,69.158.204.0/24,no-resolve
-IP-CIDR,69.158.205.0/24,no-resolve
-IP-CIDR,69.158.206.0/24,no-resolve
 IP-CIDR,69.158.240.0/24,no-resolve
 IP-CIDR,69.158.241.0/24,no-resolve
 IP-CIDR,161.216.128.0/18,no-resolve

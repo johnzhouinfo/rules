@@ -57,8 +57,10 @@ IP-CIDR,31.13.214.0/24,no-resolve
 IP-CIDR,31.76.182.0/23,no-resolve
 IP-CIDR,31.76.186.0/23,no-resolve
 IP-CIDR,51.194.8.0/21,no-resolve
+IP-CIDR,51.194.123.0/24,no-resolve
 IP-CIDR,51.194.181.0/24,no-resolve
 IP-CIDR,51.241.104.0/24,no-resolve
+IP-CIDR,51.241.241.0/24,no-resolve
 IP-CIDR,64.26.128.0/18,no-resolve
 IP-CIDR,64.71.240.0/20,no-resolve
 IP-CIDR,64.87.64.0/18,no-resolve
@@ -99,6 +101,10 @@ IP-CIDR,69.164.176.0/21,no-resolve
 IP-CIDR,72.1.192.0/19,no-resolve
 IP-CIDR,72.12.128.0/18,no-resolve
 IP-CIDR,72.136.0.0/13,no-resolve
+IP-CIDR,74.48.160.0/22,no-resolve
+IP-CIDR,74.48.168.0/22,no-resolve
+IP-CIDR,74.48.176.0/22,no-resolve
+IP-CIDR,74.48.184.0/22,no-resolve
 IP-CIDR,74.198.0.0/21,no-resolve
 IP-CIDR,74.198.8.0/24,no-resolve
 IP-CIDR,74.198.10.0/24,no-resolve
@@ -148,6 +154,7 @@ IP-CIDR,74.198.248.0/22,no-resolve
 IP-CIDR,74.198.252.0/22,no-resolve
 IP-CIDR,74.210.0.0/17,no-resolve
 IP-CIDR,78.105.152.0/24,no-resolve
+IP-CIDR,78.105.211.0/24,no-resolve
 IP-CIDR,78.105.242.0/24,no-resolve
 IP-CIDR,82.21.60.0/24,no-resolve
 IP-CIDR,82.21.61.0/24,no-resolve
@@ -198,6 +205,8 @@ IP-CIDR,84.245.24.0/23,no-resolve
 IP-CIDR,84.245.30.0/23,no-resolve
 IP-CIDR,93.113.183.0/24,no-resolve
 IP-CIDR,93.123.111.0/24,no-resolve
+IP-CIDR,94.118.70.0/24,no-resolve
+IP-CIDR,94.118.178.0/24,no-resolve
 IP-CIDR,94.156.43.0/24,no-resolve
 IP-CIDR,95.134.114.0/23,no-resolve
 IP-CIDR,96.46.72.0/24,no-resolve
@@ -269,6 +278,7 @@ IP-CIDR,178.95.236.0/24,no-resolve
 IP-CIDR,178.95.251.0/24,no-resolve
 IP-CIDR,185.145.216.0/22,no-resolve
 IP-CIDR,188.220.3.0/24,no-resolve
+IP-CIDR,188.220.16.0/24,no-resolve
 IP-CIDR,188.221.15.0/24,no-resolve
 IP-CIDR,188.221.36.0/24,no-resolve
 IP-CIDR,188.221.42.0/24,no-resolve
@@ -278,6 +288,8 @@ IP-CIDR,188.221.75.0/24,no-resolve
 IP-CIDR,188.221.97.0/24,no-resolve
 IP-CIDR,188.221.110.0/24,no-resolve
 IP-CIDR,188.221.130.0/24,no-resolve
+IP-CIDR,188.221.145.0/24,no-resolve
+IP-CIDR,188.221.205.0/24,no-resolve
 IP-CIDR,189.104.0.0/23,no-resolve
 IP-CIDR,189.104.10.0/23,no-resolve
 IP-CIDR,189.104.100.0/23,no-resolve
